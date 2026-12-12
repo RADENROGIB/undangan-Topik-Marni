@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan Topik & Marni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon-dark: #3b0811;
+      --maroon: #5e0d1c;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #fbf7f0;
+      --text-dark: #2c181b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #1c0509;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Container Mobile-First dengan Background Gambar */
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(rgba(251, 247, 240, 0.25), rgba(251, 247, 240, 0.35)),
+                  url('bg-tema.jpg') center bottom/cover fixed no-repeat;
+      min-height: 100vh;
+      position: relative;
+      padding: 18px 14px 40px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Layar Sampul / Cover */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, rgba(43, 6, 13, 0.55), rgba(43, 6, 13, 0.88)),
+                  url('prewed 1.jpeg') center bottom/cover no-repeat;
+      color: #fff;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 48px 24px;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+
+    #cover-screen.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem;
+      color: var(--gold);
+      margin: 8px 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    /* Gerak naik-turun terus-menerus khusus nama di bagian paling atas setelah masuk */
+    @keyframes bobbingHeroName {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .hero-card .hero-names-bob {
+      animation: bobbingHeroName 2.4s ease-in-out infinite !important;
+      opacity: 1 !important;
+    }
+
+    .cover-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 6px 18px;
+      display: inline-block;
+    }
+
+    .guest-box {
+      background: rgba(43, 6, 13, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      padding: 18px 22px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .guest-box p {
+      font-size: 0.8rem;
+      color: #e5d8c5;
+      margin-bottom: 6px;
+    }
+
+    #guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b58e22);
+      color: #24040a;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      transition: transform 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 8px 28px rgba(212, 175, 55, 0.65); }
+    }
+
+    #cover-screen .btn-gold {
+      animation: pulseGold 2.2s infinite;
+    }
+
+    /* === KARTU MENGAMBANG BERUJUNG TUMPUL === */
+    .floating-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 26px;
+      padding: 36px 22px;
+      margin-bottom: 22px;
+      text-align: center;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(43, 6, 13, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-card.dark-card {
+      background: linear-gradient(165deg, rgba(59, 8, 17, 0.96), rgba(94, 13, 28, 0.95));
+      color: #fff;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 14px 32px rgba(36, 4, 10, 0.28);
+    }
+
+    /* HERO CARD: Fokus ke Bawah (center bottom) agar wajah & posisi duduk di lantai terlihat jelas */
+    .floating-card.hero-card {
+      background: linear-gradient(to bottom, rgba(43, 6, 13, 0.65) 0%, rgba(43, 6, 13, 0.30) 55%, rgba(43, 6, 13, 0.68) 100%),
+                  url('prewed 1.jpeg') center bottom/cover no-repeat;
+      color: #fff;
+      padding: 56px 22px 48px;
+      border: 2px solid var(--gold);
+    }
+
+    /* === VARIASI ANIMASI BERULANG SAAT SCROLL === */
+    .anim-up, .anim-left, .anim-right {
+      opacity: 0;
+      transition: all 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .anim-up { transform: translateY(45px); }
+    .anim-left { transform: translateX(-45px); }
+    .anim-right { transform: translateX(45px); }
+
+    .anim-up.show, .anim-left.show, .anim-right.show {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* Animasi Teks / Baris Kalimat saat Scroll */
+    .anim-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+      will-change: transform, opacity;
+    }
+
+    .anim-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animasi Khusus Foto (Zoom-In + Swing Halus agar tidak flat!) */
+    .photo-anim {
+      opacity: 0;
+      transform: scale(0.68) translateY(35px) rotate(-2deg);
+      transition: transform 1.05s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease;
+      will-change: transform, opacity;
+    }
+
+    .photo-anim.show {
+      opacity: 1;
+      transform: scale(1) translateY(0) rotate(0deg);
+    }
+
+    /* Efek Kelopak / Kilau Emas Jatuh */
+    .petal {
+      position: fixed;
+      top: -10px;
+      width: 9px;
+      height: 9px;
+      background: radial-gradient(circle, #f3e5ab, #d4af37);
+      border-radius: 50% 0 50% 50%;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 800;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+      }
+    }
+
+    /* Judul & Pembatas */
+    .section-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .dark-card .section-title {
+      color: var(--gold);
+    }
+
+    .divider {
+      width: 75px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    .ayat {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      margin-top: 18px;
+    }
+
+    /* Foto Mempelai (Fokus Bawah untuk Foto Duduk di Lantai) */
+    .couple-photo {
+      width: 235px;
+      height: 285px;
+      object-fit: cover;
+      object-position: center bottom;
+      border-radius: 24px;
+      border: 4px solid var(--gold);
+      box-shadow: 0 12px 26px rgba(94, 13, 28, 0.25);
+      margin: 12px auto 22px;
+      display: block;
+    }
+
+    /* Foto Muka Sebelah-Sebelah di Love Story */
+    .half-face-photo {
+      width: 215px;
+      height: 260px;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 22px;
+      border: 4px solid var(--gold);
+      box-shadow: 0 12px 26px rgba(94, 13, 28, 0.25);
+      margin: 8px auto 22px;
+      display: block;
+    }
+
+    .bride-groom-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .parents-text {
+      font-size: 0.88rem;
+      color: #5a4447;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin: 12px 0;
+    }
+
+    /* === LOVE STORY TIMELINE === */
+    .story-timeline {
+      position: relative;
+      text-align: left;
+      margin-top: 14px;
+      padding-left: 22px;
+      border-left: 2px dashed var(--gold);
+    }
+
+    .story-item {
+      background: #fbf7f0;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(94, 13, 28, 0.06);
+    }
+
+    .story-item::before {
+      content: "❤";
+      position: absolute;
+      left: -33px;
+      top: 16px;
+      width: 22px;
+      height: 22px;
+      background: var(--maroon);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-date {
+      display: inline-block;
+      background: var(--maroon);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 50px;
+      margin-bottom: 6px;
+    }
+
+    .story-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 5px;
+    }
+
+    .story-item p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #4a3538;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 20px 0 24px;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 12px 6px;
+    }
+
+    .cd-box span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .cd-box small {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f3e5ab;
+    }
+
+    /* Sub-Kartu Acara (Tumpul & Mengambang) */
+    .event-subcard {
+      background: #fff;
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .event-subcard h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.48rem;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .event-subcard p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #4a3538;
+    }
+
+    /* Turut Mengundang */
+    .inviter-subcard {
+      background: #fbf7f0;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .inviter-subcard h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--maroon);
+      border-bottom: 1px solid #eadcc8;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .inviter-subcard ul {
+      list-style: none;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #463235;
+    }
+
+    .inviter-subcard ul li::before {
+      content: "• ";
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* QRIS Box */
+    .qris-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      color: var(--text-dark);
+      margin-top: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .qris-box img {
+      width: 100%;
+      max-width: 230px;
+      border-radius: 16px;
+      border: 1px solid #ddd;
+      margin: 10px auto;
+      display: block;
+    }
+
+    /* === WISHES & RSVP STYLING === */
+    .rsvp-inner {
+      text-align: left;
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .input-wrap input,
+    .input-wrap select,
+    .input-wrap textarea {
+      width: 100%;
+      padding: 12px 54px 12px 14px;
+      border: 1px solid #d5c7bc;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: #fff;
+      outline: none;
+    }
+
+    .input-wrap select {
+      padding-right: 14px;
+    }
+
+    .char-count {
+      position: absolute;
+      right: 14px;
+      top: 13px;
+      font-size: 0.72rem;
+      color: #888;
+    }
+
+    .btn-maroon-full {
+      width: 100%;
+      background-color: var(--maroon);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-maroon-full:hover {
+      background-color: var(--maroon-dark);
+    }
+
+    .wish-feed {
+      margin-top: 22px;
+      border-top: 1px solid #eee;
+      padding-top: 16px;
+    }
+
+    .wish-entry {
+      background: #fbf7f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid #efe4d6;
+    }
+
+    .wish-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wish-author {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #222;
+    }
+
+    .badge-hadir {
+      background: #e6f4ea;
+      color: #1e7e34;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 50px;
+    }
+
+    .badge-tidak {
+      background: #fce8e6;
+      color: #c5221f;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 50px;
+    }
+
+    .wish-time {
+      font-size: 0.74rem;
+      color: #888;
+      margin: 4px 0 8px;
+    }
+
+    .wish-body {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #333;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .page-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #333;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    /* Generator Link Tamu */
+    .generator-card {
+      background: rgba(242, 234, 223, 0.96);
+      border: 2px dashed var(--gold);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(43, 6, 13, 0.12);
+    }
+
+    .generator-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #cbb89d;
+      margin: 8px 0 12px;
+      font-family: inherit;
+    }
+
+    /* Tombol Musik & Auto-Scroll Mengambang */
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    #scroll-down-btn {
+      position: fixed;
+      bottom: 74px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--maroon);
+      border: 2px solid var(--maroon);
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .spin {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik Latar -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+  <button id="scroll-down-btn" onclick="window.scrollBy({top: 500, behavior: 'smooth'})" title="Gulir ke Bawah">»</button>
+  <button id="music-btn" onclick="toggleMusic()" title="Putar/Jeda Musik">🎵</button>
+
+  <div class="app-wrapper">
+    <!-- 1. SAMPUL / COVER -->
+    <div id="cover-screen">
+      <div>
+        <p class="cover-subtitle">Undangan Pernikahan</p>
+        <h1 class="cover-names">Topik & Marni</h1>
+        <p class="cover-date">27 DESEMBER 2026</p>
+      </div>
+
+      <div style="width: 100%;">
+        <div class="guest-box">
+          <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <div id="guest-name">Tamu Undangan</div>
+        </div>
+        <button class="btn-gold" onclick="openInvitation()">
+          ✉️ Buka Undangan
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. HERO CARD -->
+    <section class="floating-card hero-card">
+      <p class="cover-subtitle anim-item">The Wedding Of</p>
+      <h2 class="cover-names hero-names-bob">Topik & Marni</h2>
+      <p class="cover-date anim-item">Minggu, 27 Desember 2026</p>
+      <p class="ayat anim-item">
+        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya..."<br>
+        <strong>(QS. Ar-Rum: 21)</strong>
+      </p>
+    </section>
+
+    <!-- 3. PROFIL MEMPELAI CARD -->
+    <section class="floating-card">
+      <h2 class="section-title">Mempelai</h2>
+      <div class="divider"></div>
+      <p class="salam-pembuka anim-item" style="font-size: 0.88rem; color: #5a4447; margin-bottom: 16px;">
+        Assalamu’alaikum Warahmatullahi Wabarakatuh.<br>
+        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:
+      </p>
+
+      <!-- Foto Prewedding Duduk di Lantai (Fokus Bawah & Animasi Pop-Zoom) -->
+      <img src="prewed 2.jpeg" alt="Foto Topik & Marni" class="couple-photo photo-anim" />
+
+      <div class="bride-block">
+        <div class="bride-groom-name">Marni Maryani (Marni)</div>
+        <p class="parents-text">Putri dari Bapak Empad Supardi & Ibu Imas</p>
+      </div>
+
+      <div class="ampersand">&amp;</div>
+
+      <div class="groom-block">
+        <div class="bride-groom-name">Taufiq Hidayat (Topik)</div>
+        <p class="parents-text">Putra dari Bapak Abdul Sani & Ibu Siti Aisyah</p>
+      </div>
+    </section>
+
+    <!-- 4. OUR LOVE STORY CARD -->
+    <section class="floating-card">
+      <h2 class="section-title">Kisah Cinta Kami</h2>
+      <div class="divider"></div>
+
+      <!-- Foto Muka Sebelah-Sebelah Latar Biru dengan Animasi Pop-Zoom -->
+      <img src="prewed 5.jpg" alt="Topik & Marni" class="half-face-photo photo-anim" />
+
+      <p class="anim-item" style="font-size: 0.86rem; color: #5a4447; margin-bottom: 18px;">
+        Setiap pertemuan memiliki alasan, dan setiap langkah membawa kami menuju ikatan suci ini.
+      </p>
+
+      <div class="story-timeline">
+        <div class="story-item">
+          <span class="story-date">9 November 2018</span>
+          <h4>Awal Pertemuan</h4>
+          <p>Segalanya bermula dari sebuah pertemuan sederhana yang tidak pernah kami duga sebelumnya. Dari sapaan singkat di hari itu, tumbuh rasa nyaman dan ketertarikan untuk saling mengenal lebih dekat.</p>
+        </div>
+
+        <div class="story-item">
+          <span class="story-date">14 Desember 2018</span>
+          <h4>Menjalin Hubungan</h4>
+          <p>Hanya berselang satu bulan, kami memantapkan hati untuk berjalan beriringan. Banyak cerita, tawa, dan ujian waktu yang kami lewati bersama hingga membuat kami semakin saling menguatkan.</p>
+        </div>
+
+        <div class="story-item">
+          <span class="story-date">21 Maret 2026</span>
+          <h4>Lamaran (Khitbah)</h4>
+          <p>Setelah perjalanan panjang selama bertahun-tahun, niat baik itu akhirnya diwujudkan. Di hadapan kedua keluarga besar, kami mengikat janji dalam prosesi lamaran sebagai langkah awal menuju pelaminan.</p>
+        </div>
+
+        <div class="story-item">
+          <span class="story-date">27 Desember 2026</span>
+          <h4>Menuju Pelaminan</h4>
+          <p>Dengan memohon ridho Allah SWT, hari yang dinanti pun tiba. Kami siap menyatukan dua keluarga dalam ikatan pernikahan suci untuk membangun rumah tangga yang sakinah, mawaddah, warahmah.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WAKTU & TEMPAT CARD -->
+    <section class="floating-card dark-card">
+      <h2 class="section-title">Save The Date</h2>
+      <div class="divider"></div>
+      <p class="anim-item" style="font-size: 0.95rem; color: var(--gold-light);">Minggu, 27 Desember 2026</p>
+
+      <div class="countdown-grid">
+        <div class="cd-box"><span id="days">00</span><small>Hari</small></div>
+        <div class="cd-box"><span id="hours">00</span><small>Jam</small></div>
+        <div class="cd-box"><span id="minutes">00</span><small>Menit</small></div>
+        <div class="cd-box"><span id="seconds">00</span><small>Detik</small></div>
+      </div>
+
+      <div class="event-subcard">
+        <h3>Akad Nikah</h3>
+        <p><strong>Minggu, 27 Desember 2026</strong><br>Pukul 08.00 WIB – Selesai</p>
+      </div>
+
+      <div class="event-subcard">
+        <h3>Resepsi Pernikahan</h3>
+        <p><strong>Minggu, 27 Desember 2026</strong><br>Pukul 10.00 WIB – Selesai</p>
+      </div>
+
+      <div class="event-subcard">
+        <h3>Lokasi Acara</h3>
+        <p style="margin-bottom: 14px;">Kp. Jolok, cipanas puncak, sindang jaya, Kec. Cipanas, Kab.cianjur</p>
+        <a href="Https://maps.app.goo.gl/hoUyujsib7PFfysG9 " target="_blank" class="btn-gold">
+          📍 Buka Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. TURUT MENGUNDANG CARD -->
+    <section class="floating-card">
+      <h2 class="section-title">Turut Mengundang</h2>
+      <div class="divider"></div>
+
+      <div class="inviter-subcard">
+        <h4>Mempelai Wanita</h4>
+        <ul>
+          <li>Kel. Besar Ustadz Enan / Amang (Pasirbuntu)</li>
+          <li>Kel. M. Yusuf (Tangerang)</li>
+          <li>Kel. Besar Bpk. Ukon (Kubang)</li>
+          <li>Kel. Besar Bpk. Jam'ah (Cihurang)</li>
+          <li>Kel. Besar Sirojussyafi'iyah (Cihurang)</li>
+          <li>Kel. Besar Bpk. Adoy (Haregem)</li>
+          <li>Kel. Bpk. Asef (RT)</li>
+          <li>Kel. Bpk. Hj. Apip (RW)</li>
+        </ul>
+      </div>
+
+      <div class="inviter-subcard">
+        <h4>Mempelai Pria</h4>
+        <ul>
+          <li>Kel. Bpk. M. Syarif Hidayat</li>
+          <li>Kel. Bpk. Agus Nur Jamin</li>
+          <li>Kel. Besar Bpk. Idin</li>
+          <li>Kel. Besar Bpk. Koswara</li>
+          <li>Kel. Besar Alm. Bpk. Solehudin / Olih</li>
+          <li>Kel. Besar Alm. Bpk. Noh</li>
+          <li>Kel. Besar Alm. Bpk. Hj. Sobirin (Garut)</li>
+          <li>Kel. Besar Alm. Bpk. Hj. Salman (Garut)</li>
+          <li>Kel. Besar Alm. Bpk. Uleh (Garut)</li>
+          <li>Kel. Besar Alm. Bpk. Ana (Bandung)</li>
+          <li>Kel. Besar Alm. Bpk. Iding &amp; Bpk. Ibon (Ciloto)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. AMPLOP DIGITAL (QRIS) & PENUTUP CARD -->
+    <section class="floating-card dark-card">
+      <h2 class="section-title">Tanda Kasih</h2>
+      <div class="divider"></div>
+      <p class="anim-item" style="font-size: 0.88rem; color: #f4ece1; line-height: 1.6;">
+        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih Anda, dapat disalurkan melalui QRIS berikut:
+      </p>
+
+      <div class="qris-box">
+        <p style="font-weight: 600; color: var(--maroon);">Scan / Screenshot QRIS</p>
+        <img src="qris.jpg" alt="QRIS Amplop Digital" />
+        <a href="qris.jpg" download="QRIS-Topik-Marni.jpg" class="btn-gold" style="margin-top: 8px; font-size: 0.82rem; padding: 10px 20px;">
+          ⬇️ Simpan Gambar QRIS
+        </a>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <p class="anim-item" style="font-size: 0.88rem; line-height: 1.6; color: #f4ece1;">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.<br><br>
+          Wassalamu’alaikum Warahmatullahi Wabarakatuh
+        </p>
+        <h3 class="cover-names anim-item" style="font-size: 2.6rem; margin-top: 14px;">Topik & Marni</h3>
+      </div>
+    </section>
+
+    <!-- 8. WISHES & RSVP CARD -->
+    <section class="floating-card">
+      <div class="rsvp-inner">
+        <h2 class="section-title" style="text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 2.1rem; margin-bottom: 18px;">
+          Wishes &amp; RSVP
+        </h2>
+
+        <div class="input-wrap">
+          <input type="text" id="rsvp-name" maxlength="50" placeholder="Nama Anda" oninput="updateCount('rsvp-name', 'count-name', 50)" />
+          <span class="char-count" id="count-name">0/50</span>
+        </div>
+
+        <div class="input-wrap">
+          <select id="rsvp-status">
+            <option value="">Konfirmasi Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+        </div>
+
+        <div class="input-wrap">
+          <textarea id="rsvp-msg" rows="4" maxlength="500" placeholder="Masukan pesan" oninput="updateCount('rsvp-msg', 'count-msg', 500)"></textarea>
+          <span class="char-count" id="count-msg">0/500</span>
+        </div>
+
+        <button class="btn-maroon-full" onclick="submitWish()">
+          Kirim ✈️
+        </button>
+
+        <div class="wish-feed" id="wish-feed"></div>
+        <div class="pagination" id="wish-pagination"></div>
+      </div>
+    </section>
+
+    <!-- 9. ALAT PEMBUAT LINK TAMU OTOMATIS -->
+    <div class="generator-card">
+      <h4 style="color: var(--maroon); margin-bottom: 6px;">🔗 Buat Link Undangan Khusus Tamu</h4>
+      <p style="font-size: 0.8rem; color: #5a4447;">Ketik nama tamu di bawah ini lalu klik salin untuk dibagikan ke WhatsApp:</p>
+      <input type="text" id="input-tamu" placeholder="Contoh: Keluarga Besar Bpk. Asep" />
+      <button class="btn-gold" onclick="copyGuestLink()" style="width: 100%; justify-content: center;">
+        📋 Salin Link & Teks Pengantar WA
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Ambil parameter ?to= dari URL
+    const params = new URLSearchParams(window.location.search);
+    const guest = params.get('to');
+    if (guest) {
+      document.getElementById('guest-name').textContent = guest;
+      const rsvpNameInput = document.getElementById('rsvp-name');
+      if (rsvpNameInput) {
+        rsvpNameInput.value = guest;
+        updateCount('rsvp-name', 'count-name', 50);
+      }
+    }
+
+    // 2. Buka Undangan & Putar Musik
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const scrollDownBtn = document.getElementById('scroll-down-btn');
+    let isPlaying = false;
+
+    function openInvitation() {
+      document.getElementById('cover-screen').classList.add('opened');
+      musicBtn.style.display = 'flex';
+      scrollDownBtn.style.display = 'flex';
+      triggerScrollAnimations();
+
+      music.currentTime = 19;
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('spin');
+      }).catch(() => {
+        isPlaying = false;
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.classList.remove('spin');
+      } else {
+        music.play();
+        musicBtn.classList.add('spin');
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // 3. Countdown ke Minggu, 27 Desember 2026 Pukul 08:00 WIB
+    const targetDate = new Date("December 27, 2026 08:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+
+      document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('hours').textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById('minutes').textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById('seconds').textContent = Math.floor((diff % (1000 * 60)) / 1000);
+    }, 1000);
+
+    // 4. Generator Link Otomatis
+    function copyGuestLink() {
+      const nama = document.getElementById('input-tamu').value.trim();
+      if (!nama) {
+        alert('Masukkan nama tamu terlebih dahulu!');
+        return;
+      }
+      const baseUrl = window.location.origin + window.location.pathname;
+      const fullUrl = `${baseUrl}?to=${encodeURIComponent(nama)}`;
+      const pesanWA = `Assalamu'alaikum Wr. Wb.\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${nama}* untuk hadir pada acara pernikahan kami:\n\n*Topik & Marni*\nMinggu, 27 Desember 2026\n\nInfo lengkap & lokasi acara dapat dilihat pada tautan berikut:\n${fullUrl}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Wr. Wb.`;
+
+      navigator.clipboard.writeText(pesanWA).then(() => {
+        alert('Teks undangan & link khusus untuk "' + nama + '" berhasil disalin! Tinggal tempel (Paste) di WhatsApp.');
+      });
+    }
+
+    // 5. Variasi Animasi Berulang Terus Saat Scroll Naik-Turun
+    document.querySelectorAll('.floating-card, .generator-card, .qris-box').forEach(el => {
+      el.classList.add('anim-up');
+    });
+
+    document.querySelectorAll('.bride-block').forEach(el => el.classList.add('anim-left'));
+    document.querySelectorAll('.groom-block').forEach(el => el.classList.add('anim-right'));
+
+    document.querySelectorAll('.story-item, .event-subcard, .inviter-subcard').forEach((card, index) => {
+      card.classList.add(index % 2 === 0 ? 'anim-left' : 'anim-right');
+    });
+
+    const animatedElements = document.querySelectorAll('.anim-up, .anim-left, .anim-right, .photo-anim, .anim-item');
+
+    function triggerScrollAnimations() {
+      const windowHeight = window.innerHeight;
+      animatedElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < windowHeight * 0.90 && rect.bottom > windowHeight * 0.06) {
+          el.classList.add('show');
+        } else {
+          el.classList.remove('show');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', triggerScrollAnimations);
+    window.addEventListener('resize', triggerScrollAnimations);
+    triggerScrollAnimations();
+
+    // 6. Efek Kilau Kelopak Emas Jatuh Lembut
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      petal.style.opacity = Math.random() * 0.5 + 0.3;
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 9000);
+    }
+    setInterval(createPetal, 900);
+
+    // 7. Wishes & RSVP + Pagination
+    function updateCount(inputId, countId, max) {
+      const el = document.getElementById(inputId);
+      const countEl = document.getElementById(countId);
+      if (el && countEl) {
+        countEl.textContent = `${el.value.length}/${max}`;
+      }
+    }
+
+    const defaultWishes = [
+      {
+        name: "Keluarga Besar Pasirbuntu",
+        status: "Hadir",
+        time: "10 Dec 2026 15:02",
+        msg: "Happy wedding, Topik & Marni! Selamat menempuh hidup baru yaa. Semoga selalu bahagia, saling menyayangi, dan langgeng sampai maut memisahkan. ❤️"
+      },
+      {
+        name: "Alumni & Sahabat",
+        status: "Hadir",
+        time: "10 Dec 2026 16:30",
+        msg: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Lancar sampai hari H!"
+      }
+    ];
+
+    let wishes = JSON.parse(localStorage.getItem('opik_marni_wishes')) || defaultWishes;
+    let currentPage = 1;
+    const perPage = 3;
+
+    function formatNow() {
+      const now = new Date();
+      const months = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = months[now.getMonth()];
+      const y = now.getFullYear();
+      const h = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      return `${d} ${m} ${y} ${h}:${min}`;
+    }
+
+    function submitWish() {
+      const name = document.getElementById('rsvp-name').value.trim();
+      const status = document.getElementById('rsvp-status').value;
+      const msg = document.getElementById('rsvp-msg').value.trim();
+
+      if (!name || !status || !msg) {
+        alert('Harap lengkapi Nama, Konfirmasi Kehadiran, dan Pesan.');
+        return;
+      }
+
+      wishes.unshift({ name, status, time: formatNow(), msg });
+      localStorage.setItem('opik_marni_wishes', JSON.stringify(wishes));
+
+      document.getElementById('rsvp-msg').value = '';
+      updateCount('rsvp-msg', 'count-msg', 500);
+      currentPage = 1;
+      renderWishes();
+    }
+
+    function renderWishes() {
+      const feed = document.getElementById('wish-feed');
+      const pag = document.getElementById('wish-pagination');
+      const start = (currentPage - 1) * perPage;
+      const slice = wishes.slice(start, start + perPage);
+
+      feed.innerHTML = slice.map(w => `
+        <div class="wish-entry">
+          <div class="wish-header">
+            <span class="wish-author">(${w.name})</span>
+            <span class="${w.status === 'Hadir' ? 'badge-hadir' : 'badge-tidak'}">${w.status}</span>
+          </div>
+          <div class="wish-time">🕒 ${w.time}</div>
+          <div class="wish-body">${w.msg}</div>
+        </div>
+      `).join('');
+
+      const totalPages = Math.ceil(wishes.length / perPage);
+      let pagHtml = `<button class="page-btn" onclick="goPage(${Math.max(1, currentPage - 1)})">&laquo;</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        pagHtml += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+      }
+      pagHtml += `<button class="page-btn" onclick="goPage(${Math.min(totalPages, currentPage + 1)})">&raquo;</button>`;
+      pag.innerHTML = pagHtml;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderWishes();
+    }
+
+    renderWishes();
+  </script>
+</body>
+</html>
